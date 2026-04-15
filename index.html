@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documentation Homelab - Portfolio</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+      :root {
+        --primary: #2563eb;
+        --bg: white;
+        --card-bg: #1e293b;
+        --text: #f8fafc;
+        --text-dim: #000000;
+      }
+
+      body {
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        margin: 0;
+        line-height: 1.6;
+      }
+
+      header {
+        padding: 4rem 2rem;
+        text-align: center;
+        background: linear-gradient(to bottom, #1e293b, var(--bg));
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .subtitle {
+        color: var(--text-dim);
+        margin-bottom: 3rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 4rem;
+      }
+
+      .card {
+        background: var(--card-bg);
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid #334155;
+        transition: transform 0.2s;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+      }
+
+      .card i {
+        font-size: 2rem;
+        color: var(--primary);
+        margin-bottom: 1rem;
+      }
+
+      .card h3 {
+        margin: 0.5rem 0;
+      }
+      .card p {
+        color: var(--text-dim);
+        font-size: 0.9rem;
+      }
+
+      .steps {
+        background: var(--card-bg);
+        padding: 2rem;
+        border-radius: 12px;
+      }
+
+      .step-item {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .step-number {
+        background: var(--primary);
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-weight: bold;
+      }
+
+      footer {
+        text-align: center;
+        padding: 4rem;
+        color: var(--text-dim);
+      }
+
+      code {
+        background: #000;
+        padding: 0.2rem 0.4rem;
+        border-radius: 4px;
+        color: #ec4899;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1><i class="ph ph-hard-drives"></i> Mon Homelab</h1>
+      <p class="subtitle">
+        Architecture réseau, virtualisation et déploiement continu.
+      </p>
+    </header>
+
+    <div class="container">
+      <div class="grid">
+        <div class="card">
+          <i class="ph ph-cube"></i>
+          <h3>Docker</h3>
+          <p>
+            Conteneurisation des services pour une isolation parfaite et une
+            portabilité maximale.
+          </p>
+        </div>
+        <div class="card">
+          <i class="ph ph-arrows-merge"></i>
+          <h3>Nginx Proxy Manager</h3>
+          <p>
+            Gestion du Reverse Proxy, des noms de domaine et SSL automatique.
+          </p>
+        </div>
+        <div class="card">
+          <i class="ph ph-shield-check"></i>
+          <h3>Tailscale</h3>
+          <p>
+            Réseau Mesh VPN (WireGuard) pour un accès distant sécurisé sans
+            ouverture de ports.
+          </p>
+        </div>
+      </div>
+
+      <h2><i class="ph ph-book-open"></i> Log de Déploiement</h2>
+      <div class="steps">
+        <div class="step-item">
+          <div class="step-number">1</div>
+          <div>
+            <strong>Configuration du Serveur</strong>
+            <p>
+              Nettoyage des ports (Apache2 vers Docker) et installation de la
+              stack <code>docker-compose</code>.
+            </p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <div>
+            <strong>Infrastructure Réseau</strong>
+            <p>
+              Mise en place de Tailscale pour le MagicDNS et accès via
+              <code>.ts.net</code>.
+            </p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">3</div>
+          <div>
+            <strong>Reverse Proxy</strong>
+            <p>
+              Configuration de NPM pour rediriger le trafic DNS vers les
+              conteneurs internes via le réseau Docker
+              <code>proxy-network</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        Copyright © 2026 Ezechiel KOUAKOU. Propulsé par la curiosité et quelques
+        conteneurs Docker.
+      </p>
+    </footer>
+
+    <script>
+      // Animation simple au scroll pour les cartes
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      });
+
+      document.querySelectorAll(".card").forEach((card) => {
+        card.style.opacity = 0;
+        card.style.transform = "translateY(20px)";
+        card.style.transition = "all 0.6s ease-out";
+        observer.observe(card);
+      });
+    </script>
+  </body>
+</html>
